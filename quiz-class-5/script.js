@@ -59,7 +59,8 @@ function start() {
 
 function drawBoard() {
   $('board').replaceChildren(...teams.map((team, i) => {
-    const card = el('div', team.name, i === turn ? 'team active' : 'team');
+    const card = el('div', '', i === turn ? 'team active' : 'team');
+    card.append(el('span', team.name));
     card.append(el('b', team.score));
     // manual correction for the quiz master
     [['−', -1], ['+', 1]].forEach(([text, step]) => {
@@ -90,10 +91,14 @@ function loadQuestion() {
   $('nextBtn').hidden = true;
   $('nextBtn').textContent = index === questions.length - 1 ? 'Show result' : 'Next question';
   $('options').replaceChildren(...shuffle([answer, ...wrong]).map(option => {
-    const b = el('button', option);
+    const b = el('button');
+    b.dataset.value = option;
+    b.append(el('span'), option);
     b.onclick = () => choose(b, option === answer);
     return b;
   }));
+  [...$('options').children].forEach((b, i) => b.firstChild.textContent = 'ABCD'[i]);
+  $('bar').style.width = `${(index + 1) / questions.length * 100}%`;
   announceTurn();
 }
 
@@ -120,7 +125,7 @@ function finish(message) {
   const answer = questions[index].parts[1];
   [...$('options').children].forEach(b => {
     b.disabled = true;
-    if (b.textContent === answer) b.classList.add('correct');
+    if (b.dataset.value === answer) b.classList.add('correct');
   });
   $('feedback').textContent = message;
   $('passBtn').hidden = true;
@@ -132,7 +137,11 @@ function showResult() {
   const ranked = [...teams].sort((a, b) => b.score - a.score);
   const top = ranked.filter(t => t.score === ranked[0].score);
   $('winner').textContent = top.length > 1 ? `Tie: ${top.map(t => t.name).join(' and ')}` : `${top[0].name} wins!`;
-  $('ranking').replaceChildren(...ranked.map(t => el('li', `${t.name}: ${t.score} marks`)));
+  $('ranking').replaceChildren(...ranked.map(t => {
+    const li = el('li', '', t.score === top[0].score ? 'first' : '');
+    li.append(el('span', t.name), el('span', `${t.score} marks`));
+    return li;
+  }));
   show('result');
 }
 

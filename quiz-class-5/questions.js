@@ -9,7 +9,14 @@ const QUESTIONS = {
 "Choose the correct article: ___ umbrella|an|a|two|many",
 "Which word is an adjective?|beautiful|sing|slowly|and",
 "She ___ to school every day.|goes|go|going|gone",
-"Which sentence is a question?|Where do you live?|I live here.|Sit down.|What a day!"
+"Which sentence is a question?|Where do you live?|I live here.|Sit down.|What a day!",
+"What is the plural of 'mouse'?|mice|mouses|mices|mouse",
+"What is the opposite of 'difficult'?|easy|hard|tough|heavy",
+"Which word is a verb?|jump|table|blue|soft",
+"Which is a synonym of 'happy'?|glad|sad|angry|tired",
+"The cat is ___ the table.|under|at to|of|than",
+"What is the past tense of 'eat'?|ate|eated|eaten|eats",
+"Which word is spelled correctly?|because|becuse|becouse|beacause"
 ],
 "नेपाली": [
 "'आमा' कुन प्रकारको शब्द हो?|नाम|क्रियापद|विशेषण|सर्वनाम",
@@ -19,7 +26,14 @@ const QUESTIONS = {
 "नेपाली वर्णमालामा पहिलो स्वर वर्ण कुन हो?|अ|आ|क|इ",
 "'केटो' को स्त्रीलिङ्ग के हो?|केटी|केटा|केटाहरू|बालक",
 "'किताब' को बहुवचन के हो?|किताबहरू|किताबको|किताबले|किताबमा",
-"तलकामध्ये क्रियापद कुन हो?|पढ्छ|कलम|रातो|तिमी"
+"तलकामध्ये क्रियापद कुन हो?|पढ्छ|कलम|रातो|तिमी",
+"'दिन' को विपरीत शब्द के हो?|रात|बिहान|साँझ|घाम",
+"'राम्रो' कुन पद हो?|विशेषण|नाम|क्रियापद|सर्वनाम",
+"'पानी' को पर्यायवाची शब्द कुन हो?|जल|आगो|हावा|माटो",
+"'राजा' को स्त्रीलिङ्ग के हो?|रानी|राजकुमार|राजाहरू|महाराज",
+"'सुख' को विपरीत शब्द के हो?|दुःख|खुसी|आनन्द|हाँसो",
+"नेपालीमा पूर्ण विरामको चिह्न कुन हो?|।|?|!|,",
+"तलकामध्ये नाम कुन हो?|पोखरा|दौडन्छ|सुन्दर|हामी"
 ],
 "Mathematics": [
 "What is 25 × 4?|100|90|125|80",
@@ -29,7 +43,14 @@ const QUESTIONS = {
 "How many degrees are in a right angle?|90|45|180|360",
 "What is the perimeter of a square with side 6 cm?|24 cm|36 cm|12 cm|18 cm",
 "What is 3/4 of 20?|15|12|16|5",
-"How many metres are in 2 kilometres?|2000|200|20|20000"
+"How many metres are in 2 kilometres?|2000|200|20|20000",
+"What is 15 × 6?|90|80|96|75",
+"What is 1000 − 375?|625|635|725|525",
+"How many sides does a hexagon have?|6|5|7|8",
+"What is the area of a rectangle 8 cm by 5 cm?|40 sq cm|13 sq cm|26 sq cm|45 sq cm",
+"What is 0.5 + 0.25?|0.75|0.30|0.55|0.95",
+"How many minutes are in 3 hours?|180|120|150|300",
+"What is the LCM of 4 and 6?|12|24|2|10"
 ],
 "Science": [
 "Which gas do we need to breathe?|Oxygen|Carbon dioxide|Nitrogen|Hydrogen",
@@ -39,7 +60,14 @@ const QUESTIONS = {
 "Which of these is a mammal?|Bat|Crow|Frog|Snake",
 "What pulls objects towards the Earth?|Gravity|Friction|Light|Sound",
 "Which is a source of light?|Sun|Moon|Mirror|Wall",
-"Ice is which state of water?|Solid|Liquid|Gas|Vapour"
+"Ice is which state of water?|Solid|Liquid|Gas|Vapour",
+"Which gas do plants take in to make food?|Carbon dioxide|Oxygen|Nitrogen|Helium",
+"Which is the closest star to Earth?|Sun|Sirius|Pole Star|Moon",
+"Which animal lays eggs?|Hen|Cow|Dog|Goat",
+"What instrument measures temperature?|Thermometer|Barometer|Ruler|Compass",
+"Which part of a plant absorbs water?|Root|Leaf|Flower|Fruit",
+"Which of these is a magnetic material?|Iron|Wood|Plastic|Glass",
+"Water changing into vapour is called?|Evaporation|Condensation|Freezing|Melting"
 ],
 "Social Studies": [
 "How many provinces does Nepal have?|7|5|6|14",
@@ -49,7 +77,14 @@ const QUESTIONS = {
 "In which year B.S. was the present Constitution of Nepal issued?|2072|2063|2046|2075",
 "Which country lies to the north of Nepal?|China|India|Bhutan|Bangladesh",
 "Which region of Nepal has the highest mountains?|Himalayan|Terai|Hilly|Inner Terai",
-"Which festival is known as the festival of lights?|Tihar|Dashain|Holi|Teej"
+"Which festival is known as the festival of lights?|Tihar|Dashain|Holi|Teej",
+"What is the capital of Nepal?|Kathmandu|Pokhara|Biratnagar|Butwal",
+"Which is the deepest lake in Nepal?|Shey Phoksundo|Rara|Phewa|Tilicho",
+"Which is the largest lake in Nepal?|Rara|Phewa|Begnas|Gokyo",
+"Chitwan National Park is famous for which animal?|One-horned rhino|Lion|Giraffe|Zebra",
+"Who is called the Adikavi of Nepali literature?|Bhanubhakta Acharya|Laxmi Prasad Devkota|Lekhnath Paudyal|Motiram Bhatta",
+"Which country lies to the south of Nepal?|India|China|Myanmar|Pakistan",
+"What shape is the national flag of Nepal?|Two triangles|Rectangle|Square|Circle"
 ],
 "Computer": [
 "Which part is called the brain of the computer?|CPU|Monitor|Keyboard|Mouse",
@@ -59,7 +94,14 @@ const QUESTIONS = {
 "Which key makes a space between words?|Space bar|Enter|Shift|Tab",
 "Which software is used to draw pictures?|Paint|Notepad|Calculator|Clock",
 "Who is known as the father of the computer?|Charles Babbage|Bill Gates|Steve Jobs|Isaac Newton",
-"What do we use to browse the internet?|Web browser|Calculator|Scanner|UPS"
+"What do we use to browse the internet?|Web browser|Calculator|Scanner|UPS",
+"Which device is used to point and click?|Mouse|Printer|Speaker|Monitor",
+"Which key deletes the letter to the left of the cursor?|Backspace|Shift|Enter|Caps Lock",
+"What is the screen of a computer called?|Monitor|CPU|Keyboard|UPS",
+"Which of these stores data?|Hard disk|Mouse|Speaker|Webcam",
+"Which shortcut is used to copy?|Ctrl + C|Ctrl + V|Ctrl + X|Ctrl + P",
+"Which software is used to type documents?|MS Word|Paint|Media Player|Calculator",
+"What does UPS give during a power cut?|Backup power|Internet|Sound|Memory"
 ],
 "General Knowledge": [
 "What is the national bird of Nepal?|Danphe|Peacock|Crow|Parrot",
@@ -69,7 +111,14 @@ const QUESTIONS = {
 "How many continents are there?|7|5|6|8",
 "Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic",
 "How many days are in a leap year?|366|365|364|360",
-"What is the currency of Nepal?|Rupee|Taka|Yuan|Dollar"
+"What is the currency of Nepal?|Rupee|Taka|Yuan|Dollar",
+"Which is the largest animal in the world?|Blue whale|Elephant|Giraffe|Shark",
+"How many colours are in a rainbow?|7|5|6|9",
+"In which direction does the sun rise?|East|West|North|South",
+"Which planet is called the Red Planet?|Mars|Venus|Saturn|Mercury",
+"What is the capital of India?|New Delhi|Mumbai|Kolkata|Chennai",
+"Which is the fastest land animal?|Cheetah|Horse|Tiger|Deer",
+"How many players are in a football team on the field?|11|9|7|12"
 ],
 "Health": [
 "Which food gives us the most protein?|Lentils|Sugar|Oil|Salt",
@@ -79,6 +128,13 @@ const QUESTIONS = {
 "How many times a day should we at least brush our teeth?|Twice|Never|Once a week|Once a month",
 "Which disease spreads through dirty water?|Cholera|Fracture|Diabetes|Asthma",
 "Which food is rich in vitamin C?|Orange|Rice|Ghee|Egg white",
-"Which organs help us breathe?|Lungs|Kidneys|Bones|Intestines"
+"Which organs help us breathe?|Lungs|Kidneys|Bones|Intestines",
+"Which food group gives us quick energy?|Carbohydrates|Vitamins|Minerals|Water",
+"Which mineral makes bones and teeth strong?|Calcium|Iodine|Sodium|Iron",
+"Lack of iodine causes which disease?|Goitre|Scurvy|Rickets|Malaria",
+"Which insect spreads malaria?|Mosquito|Housefly|Ant|Bee",
+"Which sense organ do we use to smell?|Nose|Ear|Skin|Tongue",
+"What should we do to drinking water to kill germs?|Boil it|Colour it|Shake it|Freeze it briefly",
+"Which habit keeps our body fit?|Regular exercise|Sleeping very late|Skipping meals|Eating junk food"
 ]
 };

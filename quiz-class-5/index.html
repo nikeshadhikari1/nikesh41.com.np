@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Class 5 Group Quiz</title>
 <link rel="icon" href="../image/logo.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,33 +13,44 @@
   <a href="../index.html#projects" class="back">Back to portfolio</a>
 
   <section id="setup">
-    <h1>Class 5 Group Quiz</h1>
-    <h2>Groups</h2>
-    <label>Number of groups <input type="number" id="groupCount" min="2" max="8" value="4"></label>
-    <div id="groupNames" class="grid"></div>
-    <h2>Subjects</h2>
-    <button type="button" id="allBtn" class="ghost">Select all</button>
-    <div id="subjects" class="grid"></div>
-    <h2>Marks</h2>
-    <div class="grid">
-      <label>Marks for a correct answer <input type="number" id="marks" min="1" value="10"></label>
-      <label>Questions per group <input type="number" id="perGroup" min="1" value="5"></label>
+    <header><h1>Class 5 Quiz Challenge</h1><p>Pick your groups and subjects, then let the contest begin.</p></header>
+    <div class="columns">
+      <div class="panel">
+        <h2>Groups</h2>
+        <label>Number of groups <input type="number" id="groupCount" min="2" max="8" value="4"></label>
+        <div id="groupNames" class="grid"></div>
+        <h2>Marks</h2>
+        <div class="grid">
+          <label>Correct answer <input type="number" id="marks" min="1" value="10"></label>
+          <label>Questions per group <input type="number" id="perGroup" min="1" value="5"></label>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Subjects</h2>
+        <div id="subjects" class="grid"></div>
+        <button type="button" id="allBtn" class="ghost">Select all</button>
+        <h2>Rules</h2>
+        <p>A wrong answer or a pass sends the question to the next group for half marks. No marks are cut.</p>
+      </div>
     </div>
-    <p>A passed question is worth half. A wrong answer passes the question to the next group, with no marks cut.</p>
     <p id="error" role="alert"></p>
-    <button id="startBtn" class="primary">Start quiz</button>
+    <button id="startBtn" class="primary big">Start quiz</button>
   </section>
 
   <section id="game" hidden>
-    <div id="board" class="board"></div>
-    <p id="meta"></p>
-    <h2 id="turn" aria-live="polite"></h2>
-    <h3 id="question"></h3>
-    <div id="options" class="options"></div>
-    <p id="feedback" aria-live="polite"></p>
-    <button id="passBtn" class="ghost">Pass</button>
-    <button id="nextBtn" class="primary" hidden>Next question</button>
-    <button id="endBtn" class="ghost">End quiz</button>
+    <div class="topbar"><span id="meta"></span><button id="endBtn" class="ghost">End quiz</button></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="arena">
+      <div class="stage">
+        <h2 id="turn" aria-live="polite"></h2>
+        <div class="card"><h3 id="question"></h3></div>
+        <div id="options" class="options"></div>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="passBtn" class="ghost">Pass question</button>
+        <button id="nextBtn" class="primary" hidden>Next question</button>
+      </div>
+      <aside class="panel"><h2>Scoreboard</h2><div id="board"></div></aside>
+    </div>
   </section>
 
   <section id="result" hidden>
