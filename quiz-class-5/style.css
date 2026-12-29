@@ -1,0 +1,28 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#0a0a0f;color:#e8e8ed;line-height:1.5;padding:24px 16px}
+main{max-width:860px;margin:auto}
+[hidden]{display:none!important}
+.back{color:#00d4aa}
+h1{font-size:2.2rem;margin:20px 0}
+h2{font-size:1.2rem;margin:24px 0 10px}
+h3{font-size:clamp(1.4rem,4vw,2.1rem);margin:12px 0 20px}
+p{margin:12px 0;color:#b0b0bc}
+.grid,.options,.board{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:10px 0}
+input,button{font:inherit;color:inherit;border-radius:10px;border:1px solid #2c2c3a;background:#16161f;padding:10px 14px}
+input[type=number],input[type=text]{display:block;width:100%}
+input[type=checkbox]{accent-color:#6c63ff;margin-right:8px}
+.grid>.check{border:1px solid #2c2c3a;border-radius:10px;padding:10px 14px}
+button{cursor:pointer;margin:4px 6px 4px 0}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #00d4aa;outline-offset:2px}
+.primary{background:#6c63ff;border-color:#6c63ff;font-weight:600}
+.ghost{background:transparent}
+.options button{text-align:left;font-size:1.2rem;padding:18px;margin:0}
+.options .correct{border-color:#00d4aa;background:#0c3b32}
+.options .wrong{border-color:#ff4757;background:#3a1219;text-decoration:line-through}
+.team{border:2px solid #2c2c3a;border-radius:12px;padding:10px;text-align:center}
+.team.active{border-color:#00d4aa;background:#0f2422}
+.team b{display:block;font-size:1.8rem}
+.team button{padding:0 10px;font-size:.9rem}
+#error{color:#ff6b78}
+ol{padding-left:24px;font-size:1.3rem;margin-bottom:20px}

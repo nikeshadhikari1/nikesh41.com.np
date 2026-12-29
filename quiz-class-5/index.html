@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 Group Quiz</title>
+<link rel="icon" href="../image/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a href="../index.html#projects" class="back">Back to portfolio</a>
+
+  <section id="setup">
+    <h1>Class 5 Group Quiz</h1>
+    <h2>Groups</h2>
+    <label>Number of groups <input type="number" id="groupCount" min="2" max="8" value="4"></label>
+    <div id="groupNames" class="grid"></div>
+    <h2>Subjects</h2>
+    <button type="button" id="allBtn" class="ghost">Select all</button>
+    <div id="subjects" class="grid"></div>
+    <h2>Marks</h2>
+    <div class="grid">
+      <label>Marks for a correct answer <input type="number" id="marks" min="1" value="10"></label>
+      <label>Questions per group <input type="number" id="perGroup" min="1" value="5"></label>
+    </div>
+    <p>A passed question is worth half. A wrong answer passes the question to the next group, with no marks cut.</p>
+    <p id="error" role="alert"></p>
+    <button id="startBtn" class="primary">Start quiz</button>
+  </section>
+
+  <section id="game" hidden>
+    <div id="board" class="board"></div>
+    <p id="meta"></p>
+    <h2 id="turn" aria-live="polite"></h2>
+    <h3 id="question"></h3>
+    <div id="options" class="options"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="passBtn" class="ghost">Pass</button>
+    <button id="nextBtn" class="primary" hidden>Next question</button>
+    <button id="endBtn" class="ghost">End quiz</button>
+  </section>
+
+  <section id="result" hidden>
+    <h1 id="winner"></h1>
+    <ol id="ranking"></ol>
+    <button id="againBtn" class="primary">New quiz</button>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
