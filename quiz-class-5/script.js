@@ -7,7 +7,7 @@ const shuffle = a => {
   }
   return a;
 };
-let teams, questions, index, turn, tried, marks;
+let teams, questions, index, turn, tried, marks, asked, used, mode;
 
 function drawNameInputs() {
   const count = Math.min(8, Math.max(2, parseInt($('groupCount').value) || 2));
@@ -34,7 +34,7 @@ Object.keys(QUESTIONS).forEach(name => {
 });
 
 function show(id) {
-  ['setup', 'game', 'result'].forEach(s => $(s).hidden = s !== id);
+  ['setup', 'picker', 'game', 'result'].forEach(s => $(s).hidden = s !== id);
   window.scrollTo(0, 0);
 }
 
@@ -52,9 +52,24 @@ function start() {
   $('error').textContent = '';
   teams = names.map(name => ({ name, score: 0 }));
   questions = shuffle(pool).slice(0, each * names.length);
-  index = 0;
-  show('game');
-  loadQuestion();
+  asked = 0;
+  used = new Set();
+  mode = $('mode').value;
+  next();
+}
+
+function next() {
+  if (asked >= questions.length) return showResult();
+  if (mode === 'order') return loadQuestion(asked);
+  $('pickTurn').textContent = `${teams[asked % teams.length].name}, your turn`;
+  $('numbers').replaceChildren(...questions.map((_, i) => {
+    const b = el('button', i + 1);
+    b.disabled = used.has(i);
+    b.onclick = () => loadQuestion(i);
+    return b;
+  }));
+  $('scores').textContent = teams.map(t => `${t.name}: ${t.score}`).join('   |   ');
+  show('picker');
 }
 
 function drawBoard() {
@@ -79,17 +94,20 @@ function announceTurn() {
   drawBoard();
 }
 
-function loadQuestion() {
+function loadQuestion(i) {
+  index = i;
+  used.add(i);
+  show('game');
   const q = questions[index];
   const [text, answer, ...wrong] = q.parts;
-  turn = index % teams.length;
+  turn = asked % teams.length;
   tried = 0;
   $('meta').textContent = `Question ${index + 1} of ${questions.length}, ${q.subject}`;
   $('question').textContent = text;
   $('feedback').textContent = '';
   $('passBtn').hidden = false;
   $('nextBtn').hidden = true;
-  $('nextBtn').textContent = index === questions.length - 1 ? 'Show result' : 'Next question';
+  $('nextBtn').textContent = asked === questions.length - 1 ? 'Show result' : mode === 'number' ? 'Back to numbers' : 'Next question';
   $('options').replaceChildren(...shuffle([answer, ...wrong]).map(option => {
     const b = el('button');
     b.dataset.value = option;
@@ -98,7 +116,7 @@ function loadQuestion() {
     return b;
   }));
   [...$('options').children].forEach((b, i) => b.firstChild.textContent = 'ABCD'[i]);
-  $('bar').style.width = `${(index + 1) / questions.length * 100}%`;
+  $('bar').style.width = `${(asked + 1) / questions.length * 100}%`;
   announceTurn();
 }
 
@@ -122,6 +140,7 @@ function pass(message) {
 }
 
 function finish(message) {
+  asked++;
   const answer = questions[index].parts[1];
   [...$('options').children].forEach(b => {
     b.disabled = true;
@@ -149,7 +168,8 @@ $('groupCount').onchange = drawNameInputs;
 $('allBtn').onclick = () => $('subjects').querySelectorAll('input').forEach(b => b.checked = true);
 $('startBtn').onclick = start;
 $('passBtn').onclick = () => pass(`${teams[turn].name} passed.`);
-$('nextBtn').onclick = () => ++index < questions.length ? loadQuestion() : showResult();
+$('nextBtn').onclick = next;
+$('pickEndBtn').onclick = showResult;
 $('endBtn').onclick = showResult;
 $('againBtn').onclick = () => show('setup');
 drawNameInputs();
