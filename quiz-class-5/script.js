@@ -7,14 +7,18 @@ const shuffle = a => {
   }
   return a;
 };
-let teams, questions, index, turn, tried, marks, asked, used, mode, options, wrongPicks, done, message;
+let teams, questions, index, turn, tried, marks, asked, used, mode, options, wrongPicks, done, message, hideChoices, pending;
+
+const clean = text => text.normalize('NFC').toLowerCase().replace(/[\s,'".।!?-]/g, '');
+// "24" is accepted for "24 cm"
+const matches = (typed, answer) => clean(typed) === clean(answer) || typed.trim() === answer.match(/^\d+(?=\D)(?![.\/])/)?.[0];
 
 const KEY = 'class5-quiz';
 // storage can be blocked or full, so the quiz must still run without it
 function save(view) {
   try {
     localStorage.setItem(KEY, JSON.stringify({ view, teams, questions, index, turn, tried, marks,
-      asked, used: [...used], mode, options, wrongPicks, done, message }));
+      asked, used: [...used], mode, options, wrongPicks, done, message, hideChoices, pending }));
   } catch {}
 }
 function readSave() {
@@ -60,6 +64,7 @@ function show(id) {
 function start() {
   drawNameInputs();
   const names = [...$('groupNames').querySelectorAll('input')].map((inp, i) => inp.value.trim() || `Group ${i + 1}`);
+  hideChoices = $('answers').value === 'hide';
   const pool = [...$('subjects').querySelectorAll(':checked')].flatMap(box =>
     QUESTIONS[box.value].map(line => ({ subject: box.value, parts: line.split('|') })));
   marks = parseInt($('marks').value);
@@ -122,6 +127,8 @@ function loadQuestion(i) {
   wrongPicks = [];
   done = false;
   message = '';
+  pending = '';
+  $('answerInput').value = '';
   options = shuffle(questions[i].parts.slice(1));
   show('game');
   renderQuestion();
@@ -136,6 +143,10 @@ function renderQuestion() {
   $('meta').textContent = `Question ${index + 1} of ${questions.length}, ${q.subject}`;
   $('question').textContent = text;
   $('bar').style.width = `${number / questions.length * 100}%`;
+  $('options').hidden = hideChoices;
+  $('typed').hidden = !hideChoices || done || !!pending;
+  $('review').hidden = !pending;
+  $('keys').hidden = q.subject !== 'नेपाली';
   $('options').replaceChildren(...options.map((option, i) => {
     const b = el('button');
     b.append(el('span', 'ABCD'[i]), option);
@@ -146,7 +157,7 @@ function renderQuestion() {
     return b;
   }));
   $('feedback').textContent = message;
-  $('passBtn').hidden = done;
+  $('passBtn').hidden = done || !!pending;
   $('nextBtn').hidden = !done;
   $('nextBtn').textContent = asked === questions.length ? 'Show result' : mode === 'number' ? 'Back to numbers' : 'Next question';
   $('turn').textContent = `${teams[turn].name}${tried ? ', passed to you' : ', your question'} (${tried ? marks / 2 : marks} marks)`;
@@ -163,11 +174,24 @@ function choose(option) {
   finish(`Correct! ${teams[turn].name} gets ${points} marks.`);
 }
 
+function submitTyped() {
+  const typed = $('answerInput').value.trim();
+  if (!typed || done || pending) return;
+  $('answerInput').value = '';
+  if (matches(typed, questions[index].parts[1])) return choose(questions[index].parts[1]);
+  pending = typed;
+  message = `"${typed}" does not match the saved answer.`;
+  renderQuestion();
+  save('game');
+}
+
 function pass(reason) {
+  pending = '';
+  $('answerInput').value = '';
   tried++;
   if (tried >= teams.length) {
     tried--;
-    return finish('No group got it. The correct answer is shown in green.');
+    return finish(hideChoices ? 'No group got it.' : 'No group got it. The correct answer is shown in green.');
   }
   turn = (turn + 1) % teams.length;
   message = `${reason} Passed to ${teams[turn].name}.`;
@@ -178,7 +202,8 @@ function pass(reason) {
 function finish(text) {
   asked++;
   done = true;
-  message = text;
+  pending = '';
+  message = hideChoices ? `${text} Answer: ${questions[index].parts[1]}` : text;
   renderQuestion();
   save('game');
 }
@@ -186,7 +211,7 @@ function finish(text) {
 function resume() {
   const s = readSave();
   if (!s) return clearSave();
-  ({ teams, questions, index, turn, tried, marks, asked, mode, options, wrongPicks, done, message } = s);
+  ({ teams, questions, index, turn, tried, marks, asked, mode, options, wrongPicks, done, message, hideChoices = false, pending = '' } = s);
   used = new Set(s.used);
   if (s.view === 'result') return showResult();
   if (s.view === 'picker') return next();
@@ -216,6 +241,23 @@ $('pickEndBtn').onclick = showResult;
 $('endBtn').onclick = showResult;
 $('againBtn').onclick = () => { clearSave(); show('setup'); };
 $('resumeBtn').onclick = resume;
+
+// on-screen Nepali keyboard; vowel signs go after the consonant
+const NEPALI = 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ ा ि ी ु ू ृ े ै ो ौ ं ः ँ ्'.split(' ');
+const key = (text, press) => {
+  const b = el('button', text);
+  b.type = 'button';
+  b.onclick = () => { press($('answerInput')); $('answerInput').focus(); };
+  return b;
+};
+$('keys').append(
+  ...NEPALI.map(ch => key(ch, input => input.value += ch)),
+  key('Space', input => input.value += ' '),
+  key('⌫ Delete', input => input.value = [...input.value].slice(0, -1).join('')));
+$('submitBtn').onclick = submitTyped;
+$('answerInput').onkeydown = e => { if (e.key === 'Enter') submitTyped(); };
+$('acceptBtn').onclick = () => choose(questions[index].parts[1]);
+$('rejectBtn').onclick = () => pass(`${teams[turn].name} answered wrong.`);
 $('discardBtn').onclick = clearSave;
 $('resume').hidden = !readSave();
 drawNameInputs();

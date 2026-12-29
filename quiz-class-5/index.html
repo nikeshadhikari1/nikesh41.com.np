@@ -6,7 +6,7 @@
 <title>Class 5 Group Quiz</title>
 <link rel="icon" href="../image/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -29,6 +29,7 @@
           <label>Correct answer <input type="number" id="marks" min="1" value="10"></label>
           <label>Questions per group <input type="number" id="perGroup" min="1" value="5"></label>
           <label>Question order <select id="mode"><option value="number">Choose by number</option><option value="order">In order</option></select></label>
+          <label>Answers <select id="answers"><option value="show">Show choices</option><option value="hide">Hidden, type the answer</option></select></label>
         </div>
       </div>
       <div class="panel">
@@ -58,6 +59,15 @@
         <h2 id="turn" aria-live="polite"></h2>
         <div class="card"><h3 id="question"></h3></div>
         <div id="options" class="options"></div>
+        <div id="typed" hidden>
+          <input type="text" id="answerInput" aria-label="Your answer" placeholder="Group leader, type your answer" autocomplete="off">
+          <div id="keys" hidden></div>
+          <button type="button" id="submitBtn" class="primary">Submit answer</button>
+        </div>
+        <div id="review" hidden>
+          <button type="button" id="acceptBtn" class="ghost">Quiz master: accept it</button>
+          <button type="button" id="rejectBtn" class="primary">Wrong, pass it on</button>
+        </div>
         <p id="feedback" aria-live="polite"></p>
         <button id="passBtn" class="ghost">Pass question</button>
         <button id="nextBtn" class="primary" hidden>Next question</button>
@@ -72,7 +82,7 @@
     <button id="againBtn" class="primary">New quiz</button>
   </section>
 </main>
-<script src="questions.js?v=2"></script>
-<script src="script.js?v=2"></script>
+<script src="questions.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
