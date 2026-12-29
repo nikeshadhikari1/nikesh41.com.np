@@ -7,7 +7,26 @@ const shuffle = a => {
   }
   return a;
 };
-let teams, questions, index, turn, tried, marks, asked, used, mode;
+let teams, questions, index, turn, tried, marks, asked, used, mode, options, wrongPicks, done, message;
+
+const KEY = 'class5-quiz';
+// storage can be blocked or full, so the quiz must still run without it
+function save(view) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ view, teams, questions, index, turn, tried, marks,
+      asked, used: [...used], mode, options, wrongPicks, done, message }));
+  } catch {}
+}
+function readSave() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    return s?.teams && s.questions ? s : null;
+  } catch { return null; }
+}
+function clearSave() {
+  try { localStorage.removeItem(KEY); } catch {}
+  $('resume').hidden = true;
+}
 
 function drawNameInputs() {
   const count = Math.min(8, Math.max(2, parseInt($('groupCount').value) || 2));
@@ -70,6 +89,7 @@ function next() {
   }));
   $('scores').textContent = teams.map(t => `${t.name}: ${t.score}`).join('   |   ');
   show('picker');
+  save('picker');
 }
 
 function drawBoard() {
@@ -81,7 +101,7 @@ function drawBoard() {
     [['−', -1], ['+', 1]].forEach(([text, step]) => {
       const b = el('button', text);
       b.setAttribute('aria-label', `${text} 1 mark for ${team.name}`);
-      b.onclick = () => { team.score += step; drawBoard(); };
+      b.onclick = () => { team.score += step; drawBoard(); save('game'); };
       card.append(b);
     });
     return card;
@@ -97,33 +117,45 @@ function announceTurn() {
 function loadQuestion(i) {
   index = i;
   used.add(i);
-  show('game');
-  const q = questions[index];
-  const [text, answer, ...wrong] = q.parts;
   turn = asked % teams.length;
   tried = 0;
-  $('meta').textContent = `Question ${index + 1} of ${questions.length}, ${q.subject}`;
-  $('question').textContent = text;
-  $('feedback').textContent = '';
-  $('passBtn').hidden = false;
-  $('nextBtn').hidden = true;
-  $('nextBtn').textContent = asked === questions.length - 1 ? 'Show result' : mode === 'number' ? 'Back to numbers' : 'Next question';
-  $('options').replaceChildren(...shuffle([answer, ...wrong]).map(option => {
-    const b = el('button');
-    b.dataset.value = option;
-    b.append(el('span'), option);
-    b.onclick = () => choose(b, option === answer);
-    return b;
-  }));
-  [...$('options').children].forEach((b, i) => b.firstChild.textContent = 'ABCD'[i]);
-  $('bar').style.width = `${(asked + 1) / questions.length * 100}%`;
-  announceTurn();
+  wrongPicks = [];
+  done = false;
+  message = '';
+  options = shuffle(questions[i].parts.slice(1));
+  show('game');
+  renderQuestion();
+  save('game');
 }
 
-function choose(button, correct) {
-  if (!correct) {
-    button.classList.add('wrong');
-    button.disabled = true;
+// draws the current question from saved state, so a reload shows it unchanged
+function renderQuestion() {
+  const q = questions[index];
+  const [text, answer] = q.parts;
+  const number = done ? asked : asked + 1;
+  $('meta').textContent = `Question ${index + 1} of ${questions.length}, ${q.subject}`;
+  $('question').textContent = text;
+  $('bar').style.width = `${number / questions.length * 100}%`;
+  $('options').replaceChildren(...options.map((option, i) => {
+    const b = el('button');
+    b.append(el('span', 'ABCD'[i]), option);
+    if (wrongPicks.includes(option)) b.classList.add('wrong');
+    if (done && option === answer) b.classList.add('correct');
+    b.disabled = done || wrongPicks.includes(option);
+    b.onclick = () => choose(option);
+    return b;
+  }));
+  $('feedback').textContent = message;
+  $('passBtn').hidden = done;
+  $('nextBtn').hidden = !done;
+  $('nextBtn').textContent = asked === questions.length ? 'Show result' : mode === 'number' ? 'Back to numbers' : 'Next question';
+  $('turn').textContent = `${teams[turn].name}${tried ? ', passed to you' : ', your question'} (${tried ? marks / 2 : marks} marks)`;
+  drawBoard();
+}
+
+function choose(option) {
+  if (option !== questions[index].parts[1]) {
+    wrongPicks.push(option);
     return pass(`${teams[turn].name} answered wrong.`);
   }
   const points = tried ? marks / 2 : marks;
@@ -131,25 +163,35 @@ function choose(button, correct) {
   finish(`Correct! ${teams[turn].name} gets ${points} marks.`);
 }
 
-function pass(message) {
+function pass(reason) {
   tried++;
-  if (tried >= teams.length) return finish('No group got it. The correct answer is shown in green.');
+  if (tried >= teams.length) {
+    tried--;
+    return finish('No group got it. The correct answer is shown in green.');
+  }
   turn = (turn + 1) % teams.length;
-  $('feedback').textContent = `${message} Passed to ${teams[turn].name}.`;
-  announceTurn();
+  message = `${reason} Passed to ${teams[turn].name}.`;
+  renderQuestion();
+  save('game');
 }
 
-function finish(message) {
+function finish(text) {
   asked++;
-  const answer = questions[index].parts[1];
-  [...$('options').children].forEach(b => {
-    b.disabled = true;
-    if (b.dataset.value === answer) b.classList.add('correct');
-  });
-  $('feedback').textContent = message;
-  $('passBtn').hidden = true;
-  $('nextBtn').hidden = false;
-  drawBoard();
+  done = true;
+  message = text;
+  renderQuestion();
+  save('game');
+}
+
+function resume() {
+  const s = readSave();
+  if (!s) return clearSave();
+  ({ teams, questions, index, turn, tried, marks, asked, mode, options, wrongPicks, done, message } = s);
+  used = new Set(s.used);
+  if (s.view === 'result') return showResult();
+  if (s.view === 'picker') return next();
+  show('game');
+  renderQuestion();
 }
 
 function showResult() {
@@ -162,6 +204,7 @@ function showResult() {
     return li;
   }));
   show('result');
+  save('result');
 }
 
 $('groupCount').onchange = drawNameInputs;
@@ -171,5 +214,8 @@ $('passBtn').onclick = () => pass(`${teams[turn].name} passed.`);
 $('nextBtn').onclick = next;
 $('pickEndBtn').onclick = showResult;
 $('endBtn').onclick = showResult;
-$('againBtn').onclick = () => show('setup');
+$('againBtn').onclick = () => { clearSave(); show('setup'); };
+$('resumeBtn').onclick = resume;
+$('discardBtn').onclick = clearSave;
+$('resume').hidden = !readSave();
 drawNameInputs();

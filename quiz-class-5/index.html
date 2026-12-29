@@ -6,7 +6,7 @@
 <title>Class 5 Group Quiz</title>
 <link rel="icon" href="../image/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
@@ -14,6 +14,11 @@
 
   <section id="setup">
     <header><h1>Class 5 Quiz Challenge</h1><p>Pick your groups and subjects, then let the contest begin.</p></header>
+    <div id="resume" class="panel" hidden>
+      <p>You have a saved quiz. Starting a new one replaces it.</p>
+      <button type="button" id="resumeBtn" class="primary">Resume quiz</button>
+      <button type="button" id="discardBtn" class="ghost">Delete saved quiz</button>
+    </div>
     <div class="columns">
       <div class="panel">
         <h2>Groups</h2>
@@ -67,7 +72,7 @@
     <button id="againBtn" class="primary">New quiz</button>
   </section>
 </main>
-<script src="questions.js"></script>
-<script src="script.js"></script>
+<script src="questions.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
