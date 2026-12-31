@@ -7,7 +7,7 @@
 <link rel="icon" href="../image/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <main>
@@ -41,13 +41,16 @@
           <label>Question order <select id="mode"><option value="number">Choose by number</option><option value="order">In order</option></select></label>
           <label>Timer per turn <select id="timer"><option value="0">Off</option><option value="30">30 sec</option><option value="60">1 min</option><option value="90">1 min 30 sec</option><option value="120">2 min</option></select></label>
           <label>Difficulty <select id="difficulty"><option value="0">Easy to hard</option><option value="1">Easy only</option><option value="2">Medium only</option><option value="3">Hard only</option></select></label>
+          <label>Negative marking <select id="negative"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label id="penaltyRow" hidden>Marks cut for a wrong answer <input type="number" id="penalty" min="1" value="3"></label>
           <label>Answers <select id="answers"><option value="show">Show choices</option><option value="hide">Hidden, type the answer</option></select></label>
         </div>
-        <p>A wrong answer or a pass sends the question to the next group for half marks. No marks are cut.</p>
+        <p>A wrong answer or a pass sends the question to the next group for half marks. <span id="rule">No marks are cut.</span></p>
       </div>
     </div>
     <p id="error" role="alert"></p>
     <button id="startBtn" class="primary big">Start quiz</button>
+    <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
   </section>
 
   <section id="picker" hidden>
@@ -88,15 +91,14 @@
     <ol id="ranking"></ol>
     <button id="againBtn" class="primary">New quiz</button>
   </section>
-  <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
 </main>
-<script src="class-5.js?v=9"></script>
-<script src="class-6.js?v=9"></script>
-<script src="class-7.js?v=9"></script>
-<script src="class-8.js?v=9"></script>
-<script src="class-9.js?v=9"></script>
-<script src="class-10.js?v=9"></script>
-<script src="levels.js?v=9"></script>
-<script src="script.js?v=9"></script>
+<script src="class-5.js?v=10"></script>
+<script src="class-6.js?v=10"></script>
+<script src="class-7.js?v=10"></script>
+<script src="class-8.js?v=10"></script>
+<script src="class-9.js?v=10"></script>
+<script src="class-10.js?v=10"></script>
+<script src="levels.js?v=10"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>

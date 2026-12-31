@@ -18,7 +18,7 @@ const KEY = 'school-quiz';
 function save(view) {
   try {
     localStorage.setItem(KEY, JSON.stringify({ view, teams, questions, index, turn, tried, marks,
-      asked, used: [...used], mode, options, wrongPicks, done, message, hideChoices, pending, limit, deadline, difficulty }));
+      asked, used: [...used], mode, options, wrongPicks, done, message, hideChoices, pending, limit, deadline, difficulty, penalty }));
   } catch {}
 }
 function readSave() {
@@ -47,7 +47,7 @@ function drawNameInputs() {
 }
 
 const USED_KEY = 'school-quiz-used';
-let limit = 0, deadline = 0, difficulty = 0;
+let limit = 0, deadline = 0, difficulty = 0, penalty = 0;
 const LEVEL_NAMES = ['', 'Easy', 'Medium', 'Hard'];
 
 function checkbox(value, text, checked) {
@@ -100,6 +100,8 @@ function start() {
   limit = parseInt($('timer').value);
   marks = parseInt($('marks').value);
   const wanted = parseInt($('perGroup').value);
+  penalty = $('negative').value === 'on' ? parseInt($('penalty').value) : 0;
+  if ($('negative').value === 'on' && !(penalty > 0)) return $('error').textContent = 'Enter the marks to cut as 1 or more.';
   if (!(marks > 0 && wanted > 0)) return $('error').textContent = 'Enter marks and questions per group as 1 or more.';
   // every group gets the same number of direct questions
   const each = Math.min(wanted, Math.floor(pool.length / names.length));
@@ -129,9 +131,7 @@ function next() {
   $('pickTurn').textContent = `${teams[asked % teams.length].name}, your turn`;
   $('numbers').replaceChildren(...questions.map((_, i) => {
     const b = el('button', i + 1);
-    // easy-to-hard games open one round of numbers at a time
-    const locked = !difficulty && Math.floor(i / teams.length) !== Math.floor(asked / teams.length);
-    b.disabled = used.has(i) || locked;
+    b.disabled = used.has(i);
     b.onclick = () => loadQuestion(i);
     return b;
   }));
@@ -212,7 +212,7 @@ function renderQuestion() {
 function choose(option) {
   if (option !== questions[index].parts[1]) {
     wrongPicks.push(option);
-    return pass(`${teams[turn].name} answered wrong.`);
+    return wrongAnswer();
   }
   const points = tried ? marks / 2 : marks;
   teams[turn].score += points;
@@ -228,6 +228,12 @@ function submitTyped() {
   message = `"${typed}" does not match the saved answer.`;
   renderQuestion();
   save('game');
+}
+
+// only a wrong answer costs marks; passing or running out of time does not
+function wrongAnswer() {
+  teams[turn].score -= penalty;
+  pass(`${teams[turn].name} answered wrong${penalty ? ` and loses ${penalty} marks` : ''}.`);
 }
 
 function pass(reason) {
@@ -257,7 +263,7 @@ function finish(text) {
 function resume() {
   const s = readSave();
   if (!s) return clearSave();
-  ({ teams, questions, index, turn, tried, marks, asked, mode, options, wrongPicks, done, message, hideChoices = false, pending = '', limit = 0, deadline = 0, difficulty = 1 } = s);
+  ({ teams, questions, index, turn, tried, marks, asked, mode, options, wrongPicks, done, message, hideChoices = false, pending = '', limit = 0, deadline = 0, difficulty = 1, penalty = 0 } = s);
   used = new Set(s.used);
   if (s.view === 'result') return showResult();
   if (s.view === 'picker') return next();
@@ -302,7 +308,12 @@ $('keys').append(
 $('submitBtn').onclick = submitTyped;
 $('answerInput').onkeydown = e => { if (e.key === 'Enter') submitTyped(); };
 $('acceptBtn').onclick = () => choose(questions[index].parts[1]);
-$('rejectBtn').onclick = () => pass(`${teams[turn].name} answered wrong.`);
+$('rejectBtn').onclick = wrongAnswer;
+$('negative').onchange = () => {
+  const on = $('negative').value === 'on';
+  $('penaltyRow').hidden = !on;
+  $('rule').textContent = on ? 'A wrong answer also loses marks; passing does not.' : 'No marks are cut.';
+};
 $('discardBtn').onclick = clearSave;
 $('resume').hidden = !readSave();
 drawNameInputs();
