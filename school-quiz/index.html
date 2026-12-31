@@ -6,25 +6,35 @@
 <title>School Group Quiz</title>
 <link rel="icon" href="../image/logo.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main>
-  <a href="../index.html#projects" class="back">Back to portfolio</a>
 
   <section id="setup">
-    <header><h1>School Quiz Challenge</h1><p>Pick your groups and subjects, then let the contest begin.</p></header>
+    <header><h1>School Quiz Challenge</h1><p>Set up your contest in three steps.</p></header>
     <div id="resume" class="panel" hidden>
       <p>You have a saved quiz. Starting a new one replaces it.</p>
       <button type="button" id="resumeBtn" class="primary">Resume quiz</button>
       <button type="button" id="discardBtn" class="ghost">Delete saved quiz</button>
     </div>
+    <div class="panel step">
+      <h2>1. Classes and subjects</h2>
+      <div class="title-row"><h3 class="sub">Classes</h3><button type="button" id="allClassBtn" class="ghost small">All classes</button></div>
+      <div id="classes" class="grid"></div>
+      <div class="title-row"><h3 class="sub">Subjects</h3><button type="button" id="allBtn" class="ghost small">Select all</button></div>
+      <div id="subjects" class="grid"></div>
+      <div class="title-row"><p id="history"></p><button type="button" id="forgetBtn" class="ghost small">Reset question history</button></div>
+    </div>
     <div class="columns">
       <div class="panel">
-        <h2>Groups</h2>
+        <h2>2. Groups</h2>
         <label>Number of groups <input type="number" id="groupCount" min="2" max="8" value="4"></label>
         <div id="groupNames" class="grid"></div>
-        <h2>Marks</h2>
+      </div>
+      <div class="panel">
+        <h2>3. Game settings</h2>
         <div class="grid">
           <label>Correct answer <input type="number" id="marks" min="1" value="10"></label>
           <label>Questions per group <input type="number" id="perGroup" min="1" value="5"></label>
@@ -33,20 +43,9 @@
           <label>Difficulty <select id="difficulty"><option value="0">Easy to hard</option><option value="1">Easy only</option><option value="2">Medium only</option><option value="3">Hard only</option></select></label>
           <label>Answers <select id="answers"><option value="show">Show choices</option><option value="hide">Hidden, type the answer</option></select></label>
         </div>
-      </div>
-      <div class="panel">
-        <h2>Classes</h2>
-        <div id="classes" class="grid"></div>
-        <button type="button" id="allClassBtn" class="ghost">All classes</button>
-        <h2>Subjects</h2>
-        <div id="subjects" class="grid"></div>
-        <button type="button" id="allBtn" class="ghost">Select all</button>
-        <h2>Rules</h2>
         <p>A wrong answer or a pass sends the question to the next group for half marks. No marks are cut.</p>
       </div>
     </div>
-    <p id="history"></p>
-    <button type="button" id="forgetBtn" class="ghost">Reset question history</button>
     <p id="error" role="alert"></p>
     <button id="startBtn" class="primary big">Start quiz</button>
   </section>
@@ -89,14 +88,15 @@
     <ol id="ranking"></ol>
     <button id="againBtn" class="primary">New quiz</button>
   </section>
+  <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
 </main>
-<script src="class-5.js?v=8"></script>
-<script src="class-6.js?v=8"></script>
-<script src="class-7.js?v=8"></script>
-<script src="class-8.js?v=8"></script>
-<script src="class-9.js?v=8"></script>
-<script src="class-10.js?v=8"></script>
-<script src="levels.js?v=8"></script>
-<script src="script.js?v=8"></script>
+<script src="class-5.js?v=9"></script>
+<script src="class-6.js?v=9"></script>
+<script src="class-7.js?v=9"></script>
+<script src="class-8.js?v=9"></script>
+<script src="class-9.js?v=9"></script>
+<script src="class-10.js?v=9"></script>
+<script src="levels.js?v=9"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 body{font-family:Inter,sans-serif;background:var(--bg);color:#ececf1;line-height:1.5;padding:24px 16px}
 main{max-width:980px;margin:auto}
 [hidden]{display:none!important}
-.back,p{color:var(--soft)}
+p{color:var(--soft)}
 p{margin:10px 0}
 header,#result{text-align:center}
 h1{font-size:2rem;font-weight:600;margin-top:16px}
@@ -54,3 +54,10 @@ li.first{font-weight:600;font-size:1.3rem}
 #keys button{margin:2px;min-width:40px;padding:6px 10px;font-size:1.15rem}
 #clock{font-size:2rem;font-weight:600;margin:0 0 8px}
 #clock.low{color:#ff8a93}
+.step{margin-top:20px}
+.columns{margin-top:16px}
+.title-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+h3.sub{font-size:.9rem;color:var(--soft)}
+button.small{font-size:.85rem;padding:4px 10px;margin:0}
+.back-link{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;margin:28px auto 0;color:var(--soft);text-decoration:none;font-size:13px;transition:color .3s}
+.back-link:hover{color:var(--accent)}
