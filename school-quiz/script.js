@@ -185,7 +185,7 @@ function renderQuestion() {
   const q = questions[index];
   const [text, answer] = q.parts;
   const number = done ? asked : asked + 1;
-  $('meta').textContent = `Question ${index + 1} of ${questions.length}, Class ${q.cls} ${q.subject}, ${LEVEL_NAMES[q.level] || 'Medium'}`;
+  $('meta').textContent = `Question no. ${index + 1} (${done ? asked : asked + 1} of ${questions.length}), Class ${q.cls} ${q.subject}, ${LEVEL_NAMES[q.level] || 'Medium'}`;
   $('question').textContent = text;
   $('bar').style.width = `${number / questions.length * 100}%`;
   $('options').hidden = hideChoices;
